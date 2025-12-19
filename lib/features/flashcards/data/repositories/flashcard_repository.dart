@@ -39,7 +39,7 @@ class FlashcardRepository {
 
   List<FlashcardDeck> getCachedDecks() {
     return _cacheBox.values
-        .map((e) => FlashcardDeck.fromJson(Map<String, dynamic>.from(e)))
+        .map((e) => FlashcardDeck.fromJson((e as Map).cast<String, dynamic>()))
         .toList();
   }
 

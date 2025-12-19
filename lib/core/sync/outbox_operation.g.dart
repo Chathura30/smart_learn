@@ -13,7 +13,7 @@ _$OutboxOperationImpl _$$OutboxOperationImplFromJson(
   createdAtMs: (json['createdAtMs'] as num).toInt(),
   op: $enumDecode(_$OutboxOpTypeEnumMap, json['op']),
   path: json['path'] as String,
-  payload: json['payload'] as Map<String, dynamic>,
+  payload: _payloadFromJson(json['payload']),
   status: $enumDecode(_$OutboxStatusEnumMap, json['status']),
   retryCount: (json['retryCount'] as num).toInt(),
   lastError: json['lastError'] as String?,

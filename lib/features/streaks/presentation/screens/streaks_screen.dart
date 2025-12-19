@@ -10,7 +10,7 @@ class StreaksScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final streakBox = Hive.box(HiveBoxes.streaks);
-    final streakData = streakBox.get('streak');
+    final streakData = streakBox.get('current');
 
     final currentStreak = streakData != null
         ? Map<String, dynamic>.from(streakData)['current'] ?? 0

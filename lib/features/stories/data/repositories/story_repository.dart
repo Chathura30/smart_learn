@@ -39,14 +39,14 @@ class StoryRepository {
 
   List<Story> getCachedStories() {
     return _cacheBox.values
-        .map((e) => Story.fromJson(Map<String, dynamic>.from(e)))
+        .map((e) => Story.fromJson((e as Map).cast<String, dynamic>()))
         .toList();
   }
 
   Future<Story?> getStoryById(String storyId) async {
     final cached = _cacheBox.get(storyId);
     if (cached != null) {
-      return Story.fromJson(Map<String, dynamic>.from(cached));
+      return Story.fromJson((cached as Map).cast<String, dynamic>());
     }
 
     try {

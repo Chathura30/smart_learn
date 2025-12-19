@@ -74,10 +74,28 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
                     child: Column(
                       children: [
                         if (page.imageUrl != null)
-                          Container(
+                          Image.network(
+                            page.imageUrl!,
                             height: 200,
-                            color: Colors.grey[300],
-                            child: const Center(child: Icon(Icons.image, size: 64)),
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                            loadingBuilder: (context, child, loadingProgress) {
+                              if (loadingProgress == null) return child;
+                              return Container(
+                                height: 200,
+                                color: Colors.grey[300],
+                                child: const Center(
+                                  child: CircularProgressIndicator(),
+                                ),
+                              );
+                            },
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(
+                                height: 200,
+                                color: Colors.grey[300],
+                                child: const Center(child: Icon(Icons.broken_image, size: 64)),
+                              );
+                            },
                           ),
                         const SizedBox(height: 24),
                         Text(page.text, style: const TextStyle(fontSize: 18)),

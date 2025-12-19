@@ -15,14 +15,14 @@ class ParentDashboardScreen extends ConsumerWidget {
     final attemptsBox = Hive.box(HiveBoxes.quizAttempts);
 
     final completedLessons = progressBox.values
-        .where((p) => Map<String, dynamic>.from(p)['completed'] == true)
+        .where((p) => (p as Map).cast<String, dynamic>()['completed'] == true)
         .length;
 
     final totalAttempts = attemptsBox.length;
     final avgScore = totalAttempts > 0
         ? attemptsBox.values
                 .map((a) {
-                  final data = Map<String, dynamic>.from(a);
+                  final data = (a as Map).cast<String, dynamic>();
                   return data['score'] / data['totalQuestions'];
                 })
                 .reduce((a, b) => a + b) /
@@ -85,7 +85,7 @@ class ParentDashboardScreen extends ConsumerWidget {
                                       (index) {
                                     final attempt = attemptsBox.getAt(index);
                                     final data =
-                                        Map<String, dynamic>.from(attempt);
+                                        (attempt as Map).cast<String, dynamic>();
                                     final score = data['score'] /
                                         data['totalQuestions'] *
                                         100;
@@ -139,7 +139,7 @@ class ParentDashboardScreen extends ConsumerWidget {
                               fontSize: 18, fontWeight: FontWeight.bold)),
                       const SizedBox(height: 16),
                       ...attemptsBox.values.take(5).map((attempt) {
-                        final data = Map<String, dynamic>.from(attempt);
+                        final data = (attempt as Map).cast<String, dynamic>();
                         return ListTile(
                           leading: const Icon(Icons.quiz),
                           title: Text('Quiz Attempt'),

@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hive/hive.dart';
 import '../../../../core/widgets/gradient_background.dart';
 import '../../../../core/constants/strings.dart';
+import '../../../../core/storage/hive_init.dart';
+import '../../../../core/utils/time_utils.dart';
 import '../../../auth/data/repositories/auth_repository.dart';
+import '../../../streaks/data/repositories/streak_repository.dart';
+import '../../../achievements/data/repositories/achievement_repository.dart';
 import '../../data/repositories/materials_repository.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -65,7 +70,9 @@ class _QuizDetailScreenState extends ConsumerState<QuizDetailScreen> {
     if (user != null) {
       final score = _calculateScore(quiz);
       final questions = quiz['questions'] as List<dynamic>;
+      final attemptedAtMs = TimeUtils.nowMs();
 
+      // Save to Firestore
       await FirebaseFirestore.instance
           .collection('users')
           .doc(user.uid)
@@ -78,6 +85,27 @@ class _QuizDetailScreenState extends ConsumerState<QuizDetailScreen> {
         'totalQuestions': questions.length,
         'timestamp': FieldValue.serverTimestamp(),
       });
+
+      // Save to local Hive for Parent Dashboard
+      final quizAttemptsBox = Hive.box(HiveBoxes.quizAttempts);
+      final attemptId = '${widget.quizId}_$attemptedAtMs';
+      await quizAttemptsBox.put(attemptId, {
+        'id': attemptId,
+        'quizId': widget.quizId,
+        'subjectId': widget.subjectId,
+        'gradeId': widget.gradeId,
+        'score': score,
+        'totalQuestions': questions.length,
+        'attemptedAtMs': attemptedAtMs,
+      });
+
+      // Update streak
+      final streakRepo = ref.read(streakRepositoryProvider);
+      await streakRepo.updateStreak(user.uid);
+
+      // Check and unlock achievements
+      final achievementRepo = ref.read(achievementRepositoryProvider);
+      await achievementRepo.checkAndUnlockAchievements(user.uid);
     }
   }
 

@@ -36,7 +36,7 @@ class StreakRepository {
     if (cached == null) {
       streak = Streak(current: 1, longest: 1, lastActiveDate: today);
     } else {
-      final existing = Streak.fromJson(Map<String, dynamic>.from(cached));
+      final existing = Streak.fromJson((cached as Map).cast<String, dynamic>());
       final lastActiveDay = DateTime.fromMillisecondsSinceEpoch(existing.lastActiveDate);
       final daysSince = TimeUtils.daysBetween(lastActiveDay, now);
 
@@ -66,6 +66,6 @@ class StreakRepository {
   Streak? getCurrentStreak() {
     final cached = _streaksBox.get('current');
     if (cached == null) return null;
-    return Streak.fromJson(Map<String, dynamic>.from(cached));
+    return Streak.fromJson((cached as Map).cast<String, dynamic>());
   }
 }

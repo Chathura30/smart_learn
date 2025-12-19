@@ -24,7 +24,7 @@ class OutboxOperation with _$OutboxOperation {
     required int createdAtMs,
     required OutboxOpType op,
     required String path,
-    required Map<String, dynamic> payload,
+    @JsonKey(fromJson: _payloadFromJson) required Map<String, dynamic> payload,
     required OutboxStatus status,
     required int retryCount,
     String? lastError,
@@ -32,4 +32,11 @@ class OutboxOperation with _$OutboxOperation {
 
   factory OutboxOperation.fromJson(Map<String, dynamic> json) =>
       _$OutboxOperationFromJson(json);
+}
+
+Map<String, dynamic> _payloadFromJson(Object? json) {
+  if (json == null) return {};
+  if (json is Map<String, dynamic>) return json;
+  if (json is Map) return json.cast<String, dynamic>();
+  return {};
 }

@@ -25,6 +25,7 @@ mixin _$OutboxOperation {
   int get createdAtMs => throw _privateConstructorUsedError;
   OutboxOpType get op => throw _privateConstructorUsedError;
   String get path => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _payloadFromJson)
   Map<String, dynamic> get payload => throw _privateConstructorUsedError;
   OutboxStatus get status => throw _privateConstructorUsedError;
   int get retryCount => throw _privateConstructorUsedError;
@@ -52,7 +53,7 @@ abstract class $OutboxOperationCopyWith<$Res> {
     int createdAtMs,
     OutboxOpType op,
     String path,
-    Map<String, dynamic> payload,
+    @JsonKey(fromJson: _payloadFromJson) Map<String, dynamic> payload,
     OutboxStatus status,
     int retryCount,
     String? lastError,
@@ -137,7 +138,7 @@ abstract class _$$OutboxOperationImplCopyWith<$Res>
     int createdAtMs,
     OutboxOpType op,
     String path,
-    Map<String, dynamic> payload,
+    @JsonKey(fromJson: _payloadFromJson) Map<String, dynamic> payload,
     OutboxStatus status,
     int retryCount,
     String? lastError,
@@ -214,6 +215,7 @@ class _$OutboxOperationImpl implements _OutboxOperation {
     required this.createdAtMs,
     required this.op,
     required this.path,
+    @JsonKey(fromJson: _payloadFromJson)
     required final Map<String, dynamic> payload,
     required this.status,
     required this.retryCount,
@@ -233,6 +235,7 @@ class _$OutboxOperationImpl implements _OutboxOperation {
   final String path;
   final Map<String, dynamic> _payload;
   @override
+  @JsonKey(fromJson: _payloadFromJson)
   Map<String, dynamic> get payload {
     if (_payload is EqualUnmodifiableMapView) return _payload;
     // ignore: implicit_dynamic_type
@@ -306,6 +309,7 @@ abstract class _OutboxOperation implements OutboxOperation {
     required final int createdAtMs,
     required final OutboxOpType op,
     required final String path,
+    @JsonKey(fromJson: _payloadFromJson)
     required final Map<String, dynamic> payload,
     required final OutboxStatus status,
     required final int retryCount,
@@ -324,6 +328,7 @@ abstract class _OutboxOperation implements OutboxOperation {
   @override
   String get path;
   @override
+  @JsonKey(fromJson: _payloadFromJson)
   Map<String, dynamic> get payload;
   @override
   OutboxStatus get status;

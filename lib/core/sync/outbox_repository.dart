@@ -26,7 +26,7 @@ class OutboxRepository {
 
   List<OutboxOperation> getPendingOperations() {
     return _box.values
-        .map((e) => OutboxOperation.fromJson(Map<String, dynamic>.from(e)))
+        .map((e) => OutboxOperation.fromJson((e as Map).cast<String, dynamic>()))
         .where((op) => op.status == OutboxStatus.pending)
         .toList()
       ..sort((a, b) => a.createdAtMs.compareTo(b.createdAtMs));
@@ -35,7 +35,7 @@ class OutboxRepository {
   Future<void> markInflight(String id) async {
     final data = _box.get(id);
     if (data != null) {
-      final op = OutboxOperation.fromJson(Map<String, dynamic>.from(data));
+      final op = OutboxOperation.fromJson((data as Map).cast<String, dynamic>());
       await _box.put(
         id,
         op.copyWith(status: OutboxStatus.inflight).toJson(),
@@ -46,7 +46,7 @@ class OutboxRepository {
   Future<void> markFailed(String id, String error) async {
     final data = _box.get(id);
     if (data != null) {
-      final op = OutboxOperation.fromJson(Map<String, dynamic>.from(data));
+      final op = OutboxOperation.fromJson((data as Map).cast<String, dynamic>());
       await _box.put(
         id,
         op

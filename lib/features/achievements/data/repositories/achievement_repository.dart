@@ -52,7 +52,7 @@ class AchievementRepository {
 
   List<Achievement> getCachedAchievements() {
     return _achievementsBox.values
-        .map((e) => Achievement.fromJson(Map<String, dynamic>.from(e)))
+        .map((e) => Achievement.fromJson((e as Map).cast<String, dynamic>()))
         .toList()
       ..sort((a, b) => b.unlockedAtMs.compareTo(a.unlockedAtMs));
   }
@@ -60,7 +60,7 @@ class AchievementRepository {
   Future<void> checkAndUnlockAchievements(String uid) async {
     final progressBox = Hive.box(HiveBoxes.userProgress);
     final completedCount = progressBox.values
-        .where((p) => Map<String, dynamic>.from(p)['completed'] == true)
+        .where((p) => (p as Map).cast<String, dynamic>()['completed'] == true)
         .length;
 
     if (completedCount >= 5 && !_hasAchievement('first_5')) {
@@ -75,6 +75,6 @@ class AchievementRepository {
 
   bool _hasAchievement(String iconName) {
     return _achievementsBox.values.any(
-      (a) => Map<String, dynamic>.from(a)['iconName'] == iconName);
+      (a) => (a as Map).cast<String, dynamic>()['iconName'] == iconName);
   }
 }
