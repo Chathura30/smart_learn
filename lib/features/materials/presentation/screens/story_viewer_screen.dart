@@ -112,11 +112,11 @@ class _StoryViewerScreenState extends State<StoryViewerScreen> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    if (imageUrl != null && imageUrl.isNotEmpty)
+                    if (imageUrl != null && imageUrl.trim().isNotEmpty)
                       ClipRRect(
                         borderRadius: BorderRadius.circular(12),
                         child: Image.network(
-                          imageUrl,
+                          imageUrl.trim(),
                           height: 200,
                           width: double.infinity,
                           fit: BoxFit.cover,
@@ -142,8 +142,16 @@ class _StoryViewerScreenState extends State<StoryViewerScreen> {
                                 color: Colors.grey[300],
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: const Center(
-                                child: Icon(Icons.broken_image, size: 64, color: Colors.grey),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.broken_image, size: 64, color: Colors.grey),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    'Failed to load image',
+                                    style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                                  ),
+                                ],
                               ),
                             );
                           },

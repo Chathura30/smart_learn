@@ -73,9 +73,9 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
                     padding: const EdgeInsets.all(24),
                     child: Column(
                       children: [
-                        if (page.imageUrl != null)
+                        if (page.imageUrl != null && page.imageUrl!.trim().isNotEmpty)
                           Image.network(
-                            page.imageUrl!,
+                            page.imageUrl!.trim(),
                             height: 200,
                             width: double.infinity,
                             fit: BoxFit.cover,
@@ -93,7 +93,17 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
                               return Container(
                                 height: 200,
                                 color: Colors.grey[300],
-                                child: const Center(child: Icon(Icons.broken_image, size: 64)),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    const Icon(Icons.broken_image, size: 64),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      'Failed to load image',
+                                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                                    ),
+                                  ],
+                                ),
                               );
                             },
                           ),
