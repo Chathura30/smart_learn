@@ -113,13 +113,29 @@ class _StoryViewerScreenState extends State<StoryViewerScreen> {
                     ),
                     const SizedBox(height: 24),
                     if (imageUrl != null && imageUrl.trim().isNotEmpty)
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.network(
-                          imageUrl.trim(),
-                          height: 200,
-                          width: double.infinity,
-                          fit: BoxFit.cover,
+                      Builder(
+                        builder: (context) {
+                          final url = imageUrl.trim();
+                          print('📷 Loading story image from URL: $url');
+
+                          // Check if URL ends with common image extensions
+                          final isImageUrl = url.toLowerCase().endsWith('.jpg') ||
+                              url.toLowerCase().endsWith('.jpeg') ||
+                              url.toLowerCase().endsWith('.png') ||
+                              url.toLowerCase().endsWith('.gif') ||
+                              url.toLowerCase().endsWith('.webp');
+
+                          if (!isImageUrl) {
+                            print('⚠️ WARNING: URL does not end with image extension: $url');
+                          }
+
+                          return ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Image.network(
+                              url,
+                              height: 200,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
                           loadingBuilder: (context, child, loadingProgress) {
                             if (loadingProgress == null) return child;
                             return Container(
@@ -135,6 +151,7 @@ class _StoryViewerScreenState extends State<StoryViewerScreen> {
                             );
                           },
                           errorBuilder: (context, error, stackTrace) {
+                            print('❌ Error loading image: $error');
                             return Container(
                               height: 200,
                               width: double.infinity,
@@ -156,6 +173,8 @@ class _StoryViewerScreenState extends State<StoryViewerScreen> {
                             );
                           },
                         ),
+                      );
+                        },
                       ),
                     const SizedBox(height: 24),
                     Text(
