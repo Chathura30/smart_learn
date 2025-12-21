@@ -9,7 +9,6 @@ import 'quiz_detail_screen.dart';
 import 'story_viewer_screen.dart';
 import 'flashcard_viewer_screen.dart';
 
-/// Example: Subjects List Screen with proper loading/empty states
 class SubjectsListScreen extends ConsumerWidget {
   const SubjectsListScreen({super.key});
 
@@ -97,14 +96,34 @@ class SubjectsListScreen extends ConsumerWidget {
               title: const Text('Subjects'),
               backgroundColor: Theme.of(context).colorScheme.inversePrimary,
             ),
-            body: const Center(
+            body: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.warning, size: 64, color: Colors.orange),
-                  SizedBox(height: 16),
-                  Text('User profile not found'),
-                  Text('Please sign out and sign in again'),
+                  const Icon(Icons.warning, size: 64, color: Colors.orange),
+                  const SizedBox(height: 16),
+                  const Text('Setting up your profile...'),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'This may take a few moments',
+                    style: TextStyle(fontSize: 12, color: Colors.grey),
+                  ),
+                  const SizedBox(height: 24),
+                  const CircularProgressIndicator(),
+                  const SizedBox(height: 24),
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      // Retry by forcing rebuild to re-query the stream
+                      Logger.info(
+                        '[SubjectsListScreen] Retrying profile fetch',
+                      );
+                      if (context is Element) {
+                        context.markNeedsBuild();
+                      }
+                    },
+                    icon: const Icon(Icons.refresh),
+                    label: const Text('Retry'),
+                  ),
                 ],
               ),
             ),
@@ -408,31 +427,11 @@ class LessonsListScreen extends ConsumerWidget {
         body: GradientBackground(
           child: TabBarView(
             children: [
-              _LessonsTab(
-                gradeId: gradeId,
-                subjectId: subjectId,
-                ref: ref,
-              ),
-              _QuizzesTab(
-                gradeId: gradeId,
-                subjectId: subjectId,
-                ref: ref,
-              ),
-              _VideosTab(
-                gradeId: gradeId,
-                subjectId: subjectId,
-                ref: ref,
-              ),
-              _StoriesTab(
-                gradeId: gradeId,
-                subjectId: subjectId,
-                ref: ref,
-              ),
-              _FlashcardsTab(
-                gradeId: gradeId,
-                subjectId: subjectId,
-                ref: ref,
-              ),
+              _LessonsTab(gradeId: gradeId, subjectId: subjectId, ref: ref),
+              _QuizzesTab(gradeId: gradeId, subjectId: subjectId, ref: ref),
+              _VideosTab(gradeId: gradeId, subjectId: subjectId, ref: ref),
+              _StoriesTab(gradeId: gradeId, subjectId: subjectId, ref: ref),
+              _FlashcardsTab(gradeId: gradeId, subjectId: subjectId, ref: ref),
             ],
           ),
         ),
@@ -627,7 +626,11 @@ class _VideosTab extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.video_library_outlined, size: 64, color: Colors.grey),
+                Icon(
+                  Icons.video_library_outlined,
+                  size: 64,
+                  color: Colors.grey,
+                ),
                 SizedBox(height: 16),
                 Text('No videos available yet'),
               ],
@@ -664,7 +667,10 @@ class _VideosTab extends StatelessWidget {
                     try {
                       final canLaunch = await canLaunchUrl(uri);
                       if (canLaunch) {
-                        await launchUrl(uri, mode: LaunchMode.externalApplication);
+                        await launchUrl(
+                          uri,
+                          mode: LaunchMode.externalApplication,
+                        );
                       } else {
                         if (context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -759,10 +765,8 @@ class _StoriesTab extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => StoryViewerScreen(
-                        title: title,
-                        pages: pages,
-                      ),
+                      builder: (_) =>
+                          StoryViewerScreen(title: title, pages: pages),
                     ),
                   );
                 },
@@ -838,10 +842,8 @@ class _FlashcardsTab extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => FlashcardViewerScreen(
-                        title: title,
-                        cards: cards,
-                      ),
+                      builder: (_) =>
+                          FlashcardViewerScreen(title: title, cards: cards),
                     ),
                   );
                 },

@@ -6,14 +6,11 @@ final materialsRepositoryProvider = Provider<MaterialsRepository>((ref) {
   return MaterialsRepository(firestore: FirebaseFirestore.instance);
 });
 
-/// Repository for fetching hierarchical materials (subjects, lessons, quizzes)
 class MaterialsRepository {
   final FirebaseFirestore firestore;
 
   MaterialsRepository({required this.firestore});
 
-  /// Watch all subjects for a specific grade
-  /// Returns a Stream that updates when subjects change
   Stream<List<Map<String, dynamic>>> watchSubjects({
     required String gradeId,
     List<String>? selectedSubjectIds,
@@ -30,7 +27,10 @@ class MaterialsRepository {
       if (selectedSubjectIds != null && selectedSubjectIds.isNotEmpty) {
         // Firestore 'whereIn' limit is 10 items
         if (selectedSubjectIds.length <= 10) {
-          query = query.where(FieldPath.documentId, whereIn: selectedSubjectIds);
+          query = query.where(
+            FieldPath.documentId,
+            whereIn: selectedSubjectIds,
+          );
         }
       }
 
@@ -63,16 +63,16 @@ class MaterialsRepository {
 
       if (selectedSubjectIds != null && selectedSubjectIds.isNotEmpty) {
         if (selectedSubjectIds.length <= 10) {
-          query = query.where(FieldPath.documentId, whereIn: selectedSubjectIds);
+          query = query.where(
+            FieldPath.documentId,
+            whereIn: selectedSubjectIds,
+          );
         }
       }
 
       final snapshot = await query.get();
       return snapshot.docs.map((doc) {
-        return {
-          'id': doc.id,
-          ...doc.data() as Map<String, dynamic>,
-        };
+        return {'id': doc.id, ...doc.data() as Map<String, dynamic>};
       }).toList();
     } catch (e) {
       Logger.error('Error fetching subjects for $gradeId', e);
@@ -96,13 +96,10 @@ class MaterialsRepository {
           .orderBy('createdAt')
           .snapshots()
           .map((snapshot) {
-        return snapshot.docs.map((doc) {
-          return {
-            'id': doc.id,
-            ...doc.data() as Map<String, dynamic>,
-          };
-        }).toList();
-      });
+            return snapshot.docs.map((doc) {
+              return {'id': doc.id, ...doc.data() as Map<String, dynamic>};
+            }).toList();
+          });
     } catch (e) {
       Logger.error('Error watching lessons for $gradeId/$subjectId', e);
       return Stream.value([]);
@@ -127,10 +124,7 @@ class MaterialsRepository {
 
       if (!doc.exists) return null;
 
-      return {
-        'id': doc.id,
-        ...doc.data() as Map<String, dynamic>,
-      };
+      return {'id': doc.id, ...doc.data() as Map<String, dynamic>};
     } catch (e) {
       Logger.error('Error fetching lesson $lessonId', e);
       return null;
@@ -153,13 +147,10 @@ class MaterialsRepository {
           .orderBy('createdAt')
           .snapshots()
           .map((snapshot) {
-        return snapshot.docs.map((doc) {
-          return {
-            'id': doc.id,
-            ...doc.data() as Map<String, dynamic>,
-          };
-        }).toList();
-      });
+            return snapshot.docs.map((doc) {
+              return {'id': doc.id, ...doc.data() as Map<String, dynamic>};
+            }).toList();
+          });
     } catch (e) {
       Logger.error('Error watching quizzes for $gradeId/$subjectId', e);
       return Stream.value([]);
@@ -182,13 +173,10 @@ class MaterialsRepository {
           .orderBy('createdAt')
           .snapshots()
           .map((snapshot) {
-        return snapshot.docs.map((doc) {
-          return {
-            'id': doc.id,
-            ...doc.data() as Map<String, dynamic>,
-          };
-        }).toList();
-      });
+            return snapshot.docs.map((doc) {
+              return {'id': doc.id, ...doc.data() as Map<String, dynamic>};
+            }).toList();
+          });
     } catch (e) {
       Logger.error('Error watching videos for $gradeId/$subjectId', e);
       return Stream.value([]);
@@ -211,13 +199,10 @@ class MaterialsRepository {
           .orderBy('createdAt')
           .snapshots()
           .map((snapshot) {
-        return snapshot.docs.map((doc) {
-          return {
-            'id': doc.id,
-            ...doc.data() as Map<String, dynamic>,
-          };
-        }).toList();
-      });
+            return snapshot.docs.map((doc) {
+              return {'id': doc.id, ...doc.data() as Map<String, dynamic>};
+            }).toList();
+          });
     } catch (e) {
       Logger.error('Error watching stories for $gradeId/$subjectId', e);
       return Stream.value([]);
@@ -240,13 +225,10 @@ class MaterialsRepository {
           .orderBy('createdAt')
           .snapshots()
           .map((snapshot) {
-        return snapshot.docs.map((doc) {
-          return {
-            'id': doc.id,
-            ...doc.data() as Map<String, dynamic>,
-          };
-        }).toList();
-      });
+            return snapshot.docs.map((doc) {
+              return {'id': doc.id, ...doc.data() as Map<String, dynamic>};
+            }).toList();
+          });
     } catch (e) {
       Logger.error('Error watching flashcard decks for $gradeId/$subjectId', e);
       return Stream.value([]);
@@ -271,10 +253,7 @@ class MaterialsRepository {
 
       if (!doc.exists) return null;
 
-      return {
-        'id': doc.id,
-        ...doc.data() as Map<String, dynamic>,
-      };
+      return {'id': doc.id, ...doc.data() as Map<String, dynamic>};
     } catch (e) {
       Logger.error('Error fetching quiz $quizId', e);
       return null;

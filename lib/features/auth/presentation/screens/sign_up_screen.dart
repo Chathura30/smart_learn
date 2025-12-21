@@ -43,6 +43,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 _passwordController.text,
               );
 
+      // Force token refresh to ensure auth state is updated
+      await credential.user!.getIdToken(true);
+
       await ref.read(authRepositoryProvider).createUserProfile(
             uid: credential.user!.uid,
             email: _emailController.text.trim(),

@@ -79,6 +79,17 @@ class AuthRepository {
           .set(profile.toJson(), SetOptions(merge: false));
 
       Logger.info('User profile created successfully for $uid');
+
+      // Wait for the profile to be available in real-time stream (not just readable)
+      Logger.info('Waiting for profile to be available in stream for $uid');
+      await watchUserProfile(uid).firstWhere(
+        (profile) => profile != null,
+        orElse: () => throw Exception('Profile stream timeout'),
+      ).timeout(
+        const Duration(seconds: 10),
+        onTimeout: () => throw Exception('Timeout waiting for profile stream'),
+      );
+      Logger.info('Profile confirmed available in stream for $uid');
     } catch (e) {
       Logger.error('Failed to create user profile for $uid', e);
       rethrow;
